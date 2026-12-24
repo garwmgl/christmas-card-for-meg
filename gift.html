@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Surprise ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-family: Georgia, serif;
+      color: #FFF4E6;
+      background: linear-gradient(135deg, #B51224, #8E1021);
+      padding: 20px;
+    }
+
+    .gift-page { max-width: 450px; }
+
+    h1 {
+      color: #FFE5A3;
+      font-size: 34px;
+    }
+
+    .gift {
+      font-size: 130px;
+      cursor: pointer;
+      display: inline-block;
+      animation: bounce 2s infinite;
+      transition: transform .3s;
+    }
+
+    .gift:hover { transform: scale(1.12); }
+
+    @keyframes bounce {
+      50% { transform: translateY(-12px); }
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 15px 25px;
+      border: 2px solid #E8C477;
+      border-radius: 30px;
+      background: #FFF4E6;
+      color: #B51224;
+      font: bold 17px Georgia, serif;
+      cursor: pointer;
+    }
+
+    button:hover { background: #FFE5A3; }
+  </style>
+</head>
+<body>
+  <main class="gift-page">
+    <h1>A little something for you...</h1>
+
+    <div class="gift" onclick="openGift()">🎁</div>
+
+    <p>I've made something special, just for you. ❤️</p>
+
+    <button onclick="openGift()">
+      Unwrap your surprise ❤️
+    </button>
+  </main>
+
+  <script>
+    function openGift() {
+      window.location.href = "./index.html";
+    }
+  </script>
+</body>
+</html>
