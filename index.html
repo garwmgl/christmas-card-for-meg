@@ -1,0 +1,176 @@
+
+<!-- 15/11/2026 Begin -->
+<!-- I LOVE YOU MEG IF YOU SEE THIS <3 <3 <3 <3 <3 <3 <3 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Christmas Card</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="snow-container"></div>
+
+  <!--  Christmas  lights -->
+  <div class="christmas-lights" aria-hidden="true">
+    <div class="light-wire">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- Homepage voice recording -->
+  <audio id="homeSound" preload="auto">
+    <source src="sounds/homepage.m4a" type="audio/mp4">
+  </audio>
+
+  <!-- Homepage instrumental -->
+  <audio id="instrumentalSound" preload="auto">
+    <source src="sounds/homepagemusic.mp3" type="audio/mpeg">
+  </audio>
+
+  <main class="christmas-card">
+
+    <h1>Merry Christmas megggggggg ❤️</h1>
+
+    <p class="intro">
+      Hope you enjoy this little special Christmas card from meeeeeee ❤️
+    </p>
+
+    <!-- Extra snowfall button -->
+    <button id="snowButton" class="snow-button" type="button">
+      You want it to snow more? :3
+    </button>
+
+    <!-- Replay singing button -->
+    <button id="singingReplayButton" class="voice-button singing-replay-button" type="button">
+      If you want to listen to me again....
+    </button>
+
+    <section class="heart-scene">
+
+      <div class="video-frame">
+        <video id="leftHand" muted playsinline preload="auto">
+          <source src="videos/left-hand.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="envelope-area">
+        <div class="envelope" id="envelope"
+             role="button" tabindex="0"
+             aria-label="Open Christmas letter">
+
+          <div class="envelope-body">
+            <div class="envelope-lines"></div>
+            <div class="pink-ribbon">🎀</div>
+            <div class="heart-seal">🎄</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="video-frame">
+        <video id="rightHand" muted playsinline preload="auto">
+          <source src="videos/right-hand.mp4" type="video/mp4">
+        </video>
+      </div>
+
+    </section>
+
+    <!-- Christmas landscape -->
+    <img
+      src="./christmas-bottom.png"
+      alt="Christmas landscape with snowy trees, presents and cute Christmas animals"
+      class="christmas-bottom"
+    >
+
+  </main>
+
+  <!-- Christmas letter -->
+  <section class="letter" id="letter" aria-hidden="true">
+
+    <button class="close-letter" id="closeLetter"
+            type="button" aria-label="Close letter">×</button>
+
+    <div class="letter-content">
+
+      <!-- Voice recording button -->
+      <button id="voiceButton" class="voice-button" type="button">
+        Press to listen to me read for you 💕
+      </button>
+
+      <audio id="voiceRecording" preload="auto">
+        <source src="sounds/my-voice.m4a" type="audio/mp4">
+      </audio>
+
+      <h2>To Meg (princess/love/partner/honey bee),</h2>
+
+      <p>
+        <strong>MERRY MERRY MERRRY CHRISTMAS!!!!!!!!!!!!!! AAAAAAAAAAAAAAAAAAA</strong>
+      </p>
+
+      <p>
+        I really wanted to make you an actual christmas card. I had everything planned out when I thought I could come and see you before christmas.
+        But with this situation, I still wasnt able to. I thought, maybe this is something I can put my effort into since I can do some coding as well.
+        you really inspired me to do something similiar when you made me that birthday website. I thought it was such a lovely, special and thoughtful
+        thing that you have made. It really made me feel special when you actually sent me and I will never ever forget that feeling of
+        someone making a gift for me.
+      </p>
+
+      <p>
+        So, I wanted to do the same but in my own little way, I hope you really enjoyed it, especially with my singing AAAHHHHH.
+        I have been sleeping late, trying to get these codes working and lots of help and researches on some of these javascripts with snow flakes etc. Please forgive me
+        If you see any mistakes :c
+      </p>
+
+      <p>
+        I also just want to say how lucky and thankful i am to be where i am now. especially with you having entered my life. i feel like i have finally found someone i want to
+        share life's little moments with, experience new things alongside and make part of my everyday life.
+        I hope 2027 will be a special year for us. (well every day, every month and every year hehe) where we can finally turn those talks into real experiences together and make many new
+        memories and enjoy the little things together. I cannot wait to spend time with you and to make you the happiest and seeing you smile!
+        i hope you know how much you mean to me and how grateful i am to have you in my life.
+      </p>
+
+      <p>
+        I want to give you the world and keep showing you just how much you mean to me,
+        giving you all the love that you truly deserve. I want to keep making you smile,
+        seeing you happy, sharing your excitement about the little things in life.
+        and reminding you that there is someone who genuinely wants to treasure you and love you for who you are.
+      </p>
+
+      <p>
+        I wish we could celebrate Christmas 😢 but it would have to be next
+        christmas! I hope you have an amazing Christmas and I can't wait
+        to spend it with you one day. Especially spending time with your
+        family as well c: I hope you enjoy your time and maybe we could
+        do something fun together in the call or something x
+      </p>
+
+      <p>I love you.</p>
+
+      <div class="signature-area">
+
+        <button id="surpriseButton" class="surprise-button" type="button">
+          Fix this next to it ❤️
+        </button>
+
+        <p class="letter-signature" id="letterSignature">
+          Love from,<br>
+          your love,<br>
+          gavvvv ❤️
+        </p>
+
+      </div>
+
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

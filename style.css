@@ -1,0 +1,657 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Georgia, serif;
+  color: #FFF4E6;
+  background: linear-gradient(135deg, #B51224, #D62839, #9E1023);
+}
+
+/* Main Christmas page */
+.christmas-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1150px;
+  min-height: 130vh;
+  margin: 0 auto;
+  padding: 55px 25px 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+h1 {
+  color: #FFE5A3;
+  font-size: clamp(30px, 5vw, 48px);
+  margin: 10px 0 15px;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.intro {
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 45px;
+}
+
+/* Let It Snow button - top left */
+.snow-button {
+  display: block !important;
+  position: fixed;
+  top: 85px;
+  left: 25px;
+  z-index: 350;
+  visibility: visible;
+  opacity: 1;
+  margin: 0;
+  padding: 7px 14px;
+  border: 1.5px solid #FFE5A3;
+  border-radius: 25px;
+  background: #FFF4E6;
+  color: #B51224;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.snow-button:hover {
+  transform: scale(1.08);
+  background: #FFE5A3;
+}
+
+.snow-button:focus-visible {
+  outline: 3px solid #FFE5A3;
+  outline-offset: 4px;
+}
+
+/* Singing replay button */
+.singing-replay-button {
+  display: block;
+  align-self: center;
+  margin: 0 auto 30px;
+  padding: 12px 22px;
+  border: 2px solid #E8C477;
+  border-radius: 25px;
+  background: #FFF4E6;
+  color: #B51224;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.singing-replay-button:hover {
+  background: #FFE5A3;
+  transform: translateY(-2px);
+}
+
+.singing-replay-button:focus-visible {
+  outline: 3px solid #E8C477;
+  outline-offset: 4px;
+}
+
+/* Hand videos and envelope */
+.heart-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  max-width: 1050px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.video-frame {
+  width: 100%;
+  max-height: 390px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 3px solid #FFE5A3;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.12);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+.video-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.envelope-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.envelope {
+  position: relative;
+  width: 290px;
+  height: 245px;
+  cursor: pointer;
+  animation: envelopeBounce 2.5s ease-in-out infinite;
+  outline: none;
+}
+
+.envelope:focus-visible {
+  outline: 3px solid #FFE5A3;
+  outline-offset: 8px;
+  border-radius: 12px;
+}
+
+/* Warm ivory envelope */
+.envelope-body {
+  position: absolute;
+  inset: 35px 0 0;
+  background: #FFF4E6;
+  border: 3px solid #E8C477;
+  border-radius: 12px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+  isolation: isolate;
+}
+
+/* Champagne-gold envelope flap */
+.envelope-body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 142px solid transparent;
+  border-right: 142px solid transparent;
+  border-top: 105px solid #F2D9AC;
+  transform-origin: top;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Soft cream envelope folds */
+.envelope-lines {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 9px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.envelope-lines::before,
+.envelope-lines::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-bottom: 105px solid #F6E6CE;
+}
+
+.envelope-lines::before {
+  left: 0;
+  border-right: 142px solid transparent;
+}
+
+.envelope-lines::after {
+  right: 0;
+  border-left: 142px solid transparent;
+}
+
+/* Pink ribbon */
+.pink-ribbon {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 38px;
+  z-index: 5;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.15));
+  pointer-events: none;
+}
+
+/* Christmas tree seal */
+.heart-seal {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27px;
+  z-index: 4;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.15));
+  pointer-events: none;
+}
+
+/* Envelope animation */
+@keyframes envelopeBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Christmas landscape */
+.christmas-bottom {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  max-width: none;
+  height: auto;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Falling snow */
+#snow-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 300;
+}
+
+.snowflake {
+  position: absolute;
+  top: -30px;
+  color: white;
+  opacity: 0.8;
+  animation: snowfall linear infinite;
+  user-select: none;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+/* Christmas fairy lights */
+.christmas-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 65px;
+  z-index: 250;
+  pointer-events: none;
+}
+
+.light-wire {
+  position: absolute;
+  top: 0;
+  left: -2%;
+  width: 104%;
+  height: 45px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  border-top: 3px solid #493322;
+  border-radius: 0 0 50% 50%;
+}
+
+.light-wire span {
+  position: relative;
+  display: block;
+  width: 11px;
+  height: 15px;
+  margin-top: 14px;
+  border-radius: 50% 50% 45% 45%;
+  background: #FFE5A3;
+  box-shadow:
+    0 0 5px #FFE5A3,
+    0 0 12px #FFD36A,
+    0 0 20px rgba(255, 211, 106, 0.7);
+  animation: lightTwinkle 1.8s ease-in-out infinite alternate;
+}
+
+.light-wire span:nth-child(2n) {
+  animation-delay: 0.4s;
+  background: #FFB6C1;
+  box-shadow:
+    0 0 8px #FFB6C1,
+    0 0 16px #FF8FAB;
+}
+
+.light-wire span:nth-child(3n) {
+  animation-delay: 0.8s;
+}
+
+.light-wire span:nth-child(4n) {
+  animation-delay: 1.2s;
+  background: #FFF4E6;
+  box-shadow:
+    0 0 8px #FFF4E6,
+    0 0 16px #FFE5A3;
+}
+
+.light-wire span::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 3px;
+  width: 5px;
+  height: 5px;
+  background: #493322;
+  border-radius: 2px;
+}
+
+@keyframes lightTwinkle {
+  0% {
+    opacity: 0.45;
+    filter: brightness(0.8);
+  }
+
+  100% {
+    opacity: 1;
+    filter: brightness(1.5);
+  }
+}
+
+/* Letter overlay */
+.letter {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  overflow-y: auto;
+  padding: 30px 25px;
+  background: #FFF8EE;
+  color: #513B2D;
+  border: 10px solid #E8C477;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.85);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease,
+    visibility 0.45s ease;
+}
+
+.letter.open {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.letter-content {
+  width: 100%;
+  max-width: 750px;
+  margin: 65px auto 50px;
+  font-size: 20px;
+  line-height: 2;
+}
+
+.letter-content h2 {
+  color: #513B2D;
+  text-align: left;
+  font-size: 25px;
+  margin-bottom: 40px;
+}
+
+.letter-content p {
+  margin-bottom: 28px;
+}
+
+/* Voice button inside letter */
+.voice-button {
+  display: block;
+  margin: 0 0 35px 0;
+  padding: 12px 20px;
+  background: #B51224;
+  color: #FFF4E6;
+  border: 2px solid #E8C477;
+  border-radius: 25px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.voice-button:hover {
+  background: #8E0D1B;
+  transform: translateY(-2px);
+}
+
+.voice-button:focus-visible {
+  outline: 3px solid #E8C477;
+  outline-offset: 4px;
+}
+
+/* Signature and surprise button */
+.signature-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-top: 45px;
+  gap: 15px;
+}
+
+.letter-signature {
+  order: 1;
+  width: 100%;
+  text-align: right;
+  color: #B51224;
+  font-style: italic;
+  margin-top: 0;
+  transition: all 1s ease;
+}
+
+.letter-signature.signature-centre {
+  text-align: center;
+  transform: scale(1.2);
+  margin-top: 30px;
+}
+
+.surprise-button {
+  order: 2;
+  background: #B51224;
+  color: #FFF4E6;
+  border: 2px solid #E8C477;
+  border-radius: 25px;
+  padding: 12px 22px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.surprise-button:hover {
+  background: #8E0D1B;
+  transform: scale(1.05);
+}
+
+/* Close letter button */
+.close-letter {
+  position: fixed;
+  top: 20px;
+  right: 25px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: #B51224;
+  color: white;
+  font-size: 34px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 410;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+.close-letter:hover {
+  background: #8E0D1B;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+  .christmas-card {
+    min-height: 130vh;
+    padding: 35px 12px 0;
+  }
+
+  .intro {
+    font-size: 15px;
+    margin-bottom: 30px;
+  }
+
+  .snow-button {
+    top: 65px;
+    left: 12px;
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 10px;
+  }
+
+  .singing-replay-button {
+    font-size: 13px;
+    padding: 10px 16px;
+    margin-bottom: 25px;
+  }
+
+  .heart-scene {
+    grid-template-columns: minmax(0, 1fr) 125px minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .video-frame {
+    border-width: 2px;
+    border-radius: 12px;
+  }
+
+  .envelope {
+    width: 125px;
+    height: 160px;
+  }
+
+  .envelope-body {
+    inset: 25px 0 0;
+    border-width: 2px;
+  }
+
+  .envelope-body::before {
+    border-left-width: 60px;
+    border-right-width: 60px;
+    border-top-width: 55px;
+  }
+
+  .envelope-lines::before,
+  .envelope-lines::after {
+    border-bottom-width: 65px;
+  }
+
+  .envelope-lines::before {
+    border-right-width: 60px;
+  }
+
+  .envelope-lines::after {
+    border-left-width: 60px;
+  }
+
+  .pink-ribbon {
+    top: 10px;
+    font-size: 27px;
+  }
+
+  .heart-seal {
+    bottom: 12px;
+    font-size: 21px;
+  }
+
+  .christmas-lights {
+    height: 50px;
+  }
+
+  .light-wire {
+    height: 35px;
+  }
+
+  .light-wire span {
+    width: 8px;
+    height: 11px;
+    margin-top: 11px;
+  }
+
+  .light-wire span::before {
+    left: 2px;
+    width: 4px;
+    height: 4px;
+  }
+
+  .letter {
+    padding: 20px 17px;
+    border-width: 6px;
+  }
+
+  .letter-content {
+    margin-top: 65px;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .letter-content h2 {
+    font-size: 23px;
+  }
+
+  .voice-button {
+    font-size: 14px;
+    padding: 10px 15px;
+    margin-bottom: 30px;
+  }
+
+  .signature-area {
+    margin-top: 35px;
+    gap: 15px;
+  }
+
+  .surprise-button {
+    font-size: 14px;
+    padding: 10px 16px;
+  }
+
+  .close-letter {
+    top: 12px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .envelope,
+  .snowflake,
+  .light-wire span {
+    animation: none;
+  }
+
+  .letter,
+  .letter-signature {
+    transition: none;
+  }
+}
