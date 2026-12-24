@@ -5,8 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>A Little Surprise ❤️</title>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -21,63 +24,121 @@
       padding: 20px;
     }
 
-    .gift-page { max-width: 450px; }
+    .gift-page {
+      max-width: 450px;
+    }
 
     h1 {
       color: #FFE5A3;
-      font-size: 34px;
+      font-size: 42px;
+      line-height: 1.2;
+      margin-bottom: 65px;
     }
 
-    .gift {
-      font-size: 130px;
-      cursor: pointer;
-      display: inline-block;
-      animation: bounce 2s infinite;
-      transition: transform .3s;
+    .present {
+      position: relative;
+      width: 190px;
+      height: 155px;
+      margin: 0 auto;
     }
 
-    .gift:hover { transform: scale(1.12); }
-
-    @keyframes bounce {
-      50% { transform: translateY(-12px); }
+    .box {
+      position: absolute;
+      bottom: 0;
+      width: 190px;
+      height: 120px;
+      background: linear-gradient(135deg, #FFB6D2, #F47EAE);
+      border: 3px solid #FFD6E5;
+      border-radius: 8px;
+      box-shadow: 0 12px 20px #5A071A55;
     }
 
-    p {
-      font-size: 18px;
-      line-height: 1.7;
+    .lid {
+      position: absolute;
+      top: 24px;
+      left: -10px;
+      width: 210px;
+      height: 32px;
+      background: linear-gradient(135deg, #FFD0E1, #F58DB7);
+      border: 3px solid #FFE1EC;
+      border-radius: 7px;
+      z-index: 2;
     }
 
-    button {
-      margin-top: 20px;
-      padding: 15px 25px;
-      border: 2px solid #E8C477;
-      border-radius: 30px;
-      background: #FFF4E6;
-      color: #B51224;
-      font: bold 17px Georgia, serif;
-      cursor: pointer;
+    .ribbon-vertical {
+      position: absolute;
+      top: 0;
+      left: 76px;
+      width: 38px;
+      height: 155px;
+      background: #D93678;
+      border-left: 3px solid #F9A7C8;
+      border-right: 3px solid #F9A7C8;
+      z-index: 3;
     }
 
-    button:hover { background: #FFE5A3; }
+    .bow {
+      position: absolute;
+      top: -15px;
+      left: 48px;
+      width: 95px;
+      height: 48px;
+      z-index: 4;
+    }
+
+    .bow::before,
+    .bow::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 48px;
+      height: 38px;
+      background: #E84B8A;
+      border: 3px solid #FFB6D2;
+      border-radius: 50% 50% 12px 50%;
+    }
+
+    .bow::before {
+      left: 0;
+      transform: rotate(25deg);
+    }
+
+    .bow::after {
+      right: 0;
+      transform: rotate(-25deg) scaleX(-1);
+    }
+
+    .knot {
+      position: absolute;
+      top: 10px;
+      left: 38px;
+      width: 24px;
+      height: 24px;
+      background: #D93678;
+      border: 3px solid #FFB6D2;
+      border-radius: 50%;
+      z-index: 5;
+    }
+
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 34px;
+      }
+    }
   </style>
 </head>
+
 <body>
   <main class="gift-page">
     <h1>A little something for you...</h1>
 
-    <div class="gift" onclick="openGift()">🎁</div>
-
-    <p>I've made something special, just for you. ❤️</p>
-
-    <button onclick="openGift()">
-      Unwrap your surprise ❤️
-    </button>
+    <div class="present">
+      <div class="box"></div>
+      <div class="ribbon-vertical"></div>
+      <div class="lid"></div>
+      <div class="bow"></div>
+      <div class="knot"></div>
+    </div>
   </main>
-
-  <script>
-    function openGift() {
-      window.location.href = "./index.html";
-    }
-  </script>
 </body>
 </html>
