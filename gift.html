@@ -40,6 +40,12 @@
       width: 190px;
       height: 155px;
       margin: 0 auto;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .present:hover {
+      transform: scale(1.08);
     }
 
     .box {
@@ -130,15 +136,30 @@
 
 <body>
   <main class="gift-page">
+
     <h1>A little something for you...</h1>
 
-    <div class="present">
+    <div
+      class="present"
+      onclick="openGift()"
+      role="button"
+      tabindex="0"
+      aria-label="Open your Christmas surprise"
+      onkeydown="if(event.key === 'Enter' || event.key === ' ') openGift()"
+    >
       <div class="box"></div>
       <div class="ribbon-vertical"></div>
       <div class="lid"></div>
       <div class="bow"></div>
       <div class="knot"></div>
     </div>
+
   </main>
+
+  <script>
+    function openGift() {
+      window.location.href = "./index.html";
+    }
+  </script>
 </body>
 </html>
